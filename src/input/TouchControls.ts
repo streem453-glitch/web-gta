@@ -1010,4 +1010,132 @@ export function touchSettingsPanel(current:()=>TouchSettings,change:(settings:To
  const display=document.createElement('p');display.className='touch-settings touch-display';display.innerHTML='<b>Graphics</b>';
  for(const input of [resolution,dynamic,effects,drawDistance,shadows,reflections,density])display.append(input.closest('label')!);
  return {element:panel,display,refresh};
+ 
+// MBGTASA — Custom iOS selection menus
+const iosSelects = [
+  steering, aim, density, effects, resolution
+];
+
+const iosNames: Record<string, string> = {
+  'touch-steering': 'Управление',
+  'touch-aim': 'Прицеливание',
+  'touch-density': 'Население',
+  'touch-effects': 'Визуальные эффекты',
+  'touch-resolution': 'Разрешение'
+};
+
+const iosValues: Record<string, Record<string, string>> = {
+  'touch-steering': {
+    stick: 'Джойстик',
+    arrows: 'Кнопки-стрелки',
+    tilt: 'Наклон телефона'
+  },
+  'touch-aim': {
+    assist: 'Автоматическое прицеливание',
+    free: 'Свободное прицеливание'
+  },
+  'touch-density': {
+    full: 'Высокое',
+    medium: 'Среднее',
+    low: 'Низкое'
+  },
+  'touch-effects': {
+    low: 'Низкие',
+    medium: 'Средние',
+    high: 'Высокие'
+  },
+  'touch-resolution': {
+    low: 'Низкое (быстрее)',
+    standard: 'Стандартное',
+    high: 'Высокое (чётче)'
+  }
+};
+
+const iosButtons = new Map<HTMLSelectElement, HTMLButtonElement>();
+
+const iosSync = () => {
+  for (const select of iosSelects) {
+    const button = iosButtons.get(select);
+    if (!button) continue;
+    const values = iosValues[select.className];
+    button.textContent = values?.[select.value] ?? select.value;
+  }
+};
+
+for (const select of iosSelects) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'mbg-ios-select';
+  button.textContent = select.value;
+  button.setAttribute('aria-label', iosNames[select.className] ?? 'Выбор');
+
+  select.hidden = true;
+  select.insertAdjacentElement('afterend', button);
+  iosButtons.set(select, button);
+
+  button.onclick = () => {
+    document.querySelector('.mbg-ios-overlay')?.remove();
+
+    const overlay = document.createElement('div');
+    overlay.className = 'mbg-ios-overlay';
+
+    const sheet = document.createElement('div');
+    sheet.className = 'mbg-ios-sheet';
+
+    const heading = document.createElement('h3');
+    heading.textContent = iosNames[select.className] ?? 'Выберите вариант';
+
+    const description = document.createElement('p');
+    description.textContent = 'Выберите подходящий вариант';
+
+    const options = document.createElement('div');
+    options.className = 'mbg-ios-options';
+
+    for (const option of Array.from(select.options)) {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'mbg-ios-option';
+
+      const values = iosValues[select.className];
+      const label = values?.[option.value] ?? option.textContent ?? '';
+
+      const name = document.createElement('span');
+      name.textContent = label;
+      item.append(name);
+
+      if (select.value === option.value) {
+        const check = document.createElement('span');
+        check.className = 'mbg-ios-check';
+        check.textContent = '✓';
+        item.append(check);
+      }
+
+      item.onclick = () => {
+        select.value = option.value;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        iosSync();
+        overlay.remove();
+      };
+
+      options.append(item);
+    }
+
+    const done = document.createElement('button');
+    done.type = 'button';
+    done.className = 'mbg-ios-done';
+    done.textContent = 'Готово';
+    done.onclick = () => overlay.remove();
+
+    overlay.onclick = event => {
+      if (event.target === overlay) overlay.remove();
+    };
+
+    sheet.append(heading, description, options, done);
+    overlay.append(sheet);
+    document.body.append(overlay);
+  };
+}
+
+iosSync();
+ 
 }
