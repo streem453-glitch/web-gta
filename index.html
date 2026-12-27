@@ -13,8 +13,8 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-    <meta name="apple-mobile-web-app-title" content="San Andreas" />
-    <title>San Andreas</title>
+    <meta name="apple-mobile-web-app-title" content="MBGTASA" />
+    <title>MBGTASA</title>
     <script>
       // The start package is what the play button waits on. Request it with the page
       // rather than once the game's scripts, physics included, have downloaded; boot() takes the response over.
@@ -32,51 +32,105 @@
     <div id="app">
       <div id="game-menu" class="menu-backdrop"><section class="menu" role="dialog" aria-modal="true" aria-labelledby="game-menu-title" tabindex="-1">
         <div class="menu-overview">
-          <h1 id="game-menu-title">San Andreas</h1>
+          <h1 id="game-menu-title">MBGTASA</h1>
           <p class="menu-location" hidden></p>
           <div class="menu-actions">
-            <button id="title-resume" hidden>Resume</button>
-            <button id="play" disabled>Loading the native world…</button>
-            <button id="title-options" hidden>Options</button>
+            <button id="title-resume" hidden>ПРОДОЛЖИТЬ</button>
+            <button id="play" disabled>ЗАГРУЗКА МИРА...</button>
+            <button id="title-options" hidden>НАСТРОЙКИ</button>
             <div class="menu-options" id="campaign-actions" hidden>
-              <button id="campaign-new">New Game</button>
-              <button id="campaign-load">Load Game</button>
-              <button id="campaign-delete">Delete Game</button>
-              <button id="campaign-back">Back</button>
+              <button id="campaign-new">НОВАЯ ИГРА</button>
+              <button id="campaign-load">ПРОДОЛЖИТЬ ИГРУ</button>
+              <button id="campaign-delete">УДАЛИТЬ ИГРУ</button>
+              <button id="campaign-back">НАЗАД</button>
             </div>
             <div class="menu-options">
-              <button id="menu-map" hidden>Map</button>
-              <button id="brief" hidden>Brief</button>
-              <button id="controls" disabled>Controls</button>
-              <button id="display" disabled>Display</button>
-              <button id="audio" disabled>Audio</button>
-              <button id="title-back" hidden>Back</button>
-              <button id="install" hidden>Add to Home screen</button>
+              <button id="menu-map" hidden>КАРТА</button>
+              <button id="brief" hidden>ЗАДАНИЯ</button>
+              <button id="controls" disabled>УПРАВЛЕНИЕ</button>
+              <button id="display" disabled>ГРАФИКА</button>
+              <button id="audio" disabled>ЗВУК</button>
+              <button id="title-back" hidden>НАЗАД</button>
+              <button id="install" hidden>ДОБАВИТЬ НА ГЛАВНЫЙ ЭКРАН</button>
             </div>
           </div>
           <p class="menu-message" role="status"></p>
           <!-- local workshop links -->
         </div>
         <div class="menu-pages">
-          <div class="brief-panel" hidden aria-label="Brief"><ol></ol></div>
-          <div class="controls-panel" hidden><p><b>On foot</b> W A S D · Move &nbsp; Shift · Sprint &nbsp; Space · Jump &nbsp; C · Crouch / Stand &nbsp; Ctrl · Fire / Use &nbsp; Right mouse · Aim &nbsp; Left mouse while aiming · Fire &nbsp; Wheel · Switch weapon</p><p><b>Vehicles</b> F · Enter / Exit nearest car &nbsp; W/S · Accelerate / Brake / Reverse &nbsp; A/D · Steer &nbsp; Space · Handbrake</p><p><b>Bicycles</b> Left Ctrl · Hold and release to bunny hop &nbsp; Left mouse / Right Ctrl · Drive-by</p><p><b>Boats</b> F · Board / Leave nearest runabout (leaving needs shallow water) &nbsp; W/S · Throttle / Reverse &nbsp; A/D · Steer &nbsp; Space · Brake &nbsp; Ctrl · Drive-by</p><p><b>Jetpack</b> W/S · Tilt forward / back &nbsp; A/D · Strafe &nbsp; Space · Ascend &nbsp; Shift · Descend &nbsp; F · Drop while standing still</p><p><b>Aircraft</b> W/S · Throttle &nbsp; ↓/↑ · Nose up/down &nbsp; A/D · Bank &nbsp; Q/E · Rudder &nbsp; G · Retractable gear &nbsp; T · Hydra hover/forward mode &nbsp; Ctrl · Mounted guns &nbsp; B · Rockets &nbsp; Space · Helicopter hover &nbsp; Space · Ground brake &nbsp; F · Exit after landing and stopping.</p><p><b>Map</b> M · Full map &nbsp; Click map · Waypoint &nbsp; Wheel / PgUp / PgDn · Zoom &nbsp; Arrows · Pan &nbsp; Home · Find CJ</p><p><b>Camera</b> V / Home · Camera distance &nbsp; Drag mouse · Look &nbsp; Middle mouse / Numpad 1 · Look behind &nbsp; L · Lock pointer &nbsp; Escape · Pause</p><p class="mouse-settings"><label>Mouse sensitivity <input type="range" id="mouse-sens" aria-label="Mouse sensitivity"></label> &nbsp; <label><input type="checkbox" id="mouse-invert"> Invert mouse vertically</label></p></div>
-          <div class="display-panel" hidden aria-label="Display settings">
-            <label class="mute"><input id="display-frame-limiter" type="checkbox"> Frame limiter (30 frames a second, as the PC original)</label>
-            <label class="mute" id="display-resolution-row" hidden>Resolution <select id="display-resolution" aria-label="Screen resolution"><option value="high">High (sharpest your screen shows)</option><option value="standard">Standard (softer, uses less power)</option></select></label>
-            <label class="mute" id="display-dynamic-resolution-row"><input id="display-dynamic-resolution" type="checkbox"> Adaptive resolution (softer picture when the game cannot keep up)</label>
-            <label class="mute"><input id="display-subtitles" type="checkbox"> Subtitles</label>
-            <label class="mute">Radar <select id="display-radar" aria-label="Radar"><option value="map">Map &amp; blips</option><option value="blips">Blips only</option><option value="off">Off</option></select></label>
+          <div class="brief-panel" hidden aria-label="Задания"><ol></ol></div>
+
+          <div class="controls-panel" hidden>
+            <p><b>ПЕШКОМ</b> W A S D · Движение &nbsp; Shift · Бег &nbsp; Space · Прыжок &nbsp; C · Присесть / Встать &nbsp; Ctrl · Стрелять / Использовать &nbsp; Правая кнопка мыши · Прицелиться &nbsp; Левая кнопка мыши при прицеливании · Огонь &nbsp; Колесо мыши · Сменить оружие</p>
+
+            <p><b>ТРАНСПОРТ</b> F · Сесть в ближайшую машину / Выйти &nbsp; W/S · Газ / Тормоз / Задний ход &nbsp; A/D · Поворот &nbsp; Space · Ручной тормоз</p>
+
+            <p><b>ВЕЛОСИПЕДЫ</b> Left Ctrl · Удерживать и отпустить для прыжка &nbsp; Левая кнопка мыши / Right Ctrl · Стрельба с транспорта</p>
+
+            <p><b>ЛОДКИ</b> F · Сесть / Выйти из ближайшей лодки (для выхода нужна мелкая вода) &nbsp; W/S · Газ / Задний ход &nbsp; A/D · Поворот &nbsp; Space · Тормоз &nbsp; Ctrl · Стрельба с лодки</p>
+
+            <p><b>РЕАКТИВНЫЙ РАНЕЦ</b> W/S · Наклон вперёд / назад &nbsp; A/D · Движение в стороны &nbsp; Space · Подъём &nbsp; Shift · Снижение &nbsp; F · Сбросить при неподвижности</p>
+
+            <p><b>САМОЛЁТЫ</b> W/S · Газ &nbsp; ↓/↑ · Нос вверх / вниз &nbsp; A/D · Крен &nbsp; Q/E · Руль направления &nbsp; G · Шасси &nbsp; T · Режим полёта Hydra &nbsp; Ctrl · Бортовые пушки &nbsp; B · Ракеты &nbsp; Space · Зависание вертолёта / Тормоз на земле &nbsp; F · Выйти после посадки и остановки.</p>
+
+            <p><b>КАРТА</b> M · Открыть карту &nbsp; Нажатие на карту · Установить метку &nbsp; Колесо / PgUp / PgDn · Масштаб &nbsp; Стрелки · Перемещение карты &nbsp; Home · Найти CJ</p>
+
+            <p><b>КАМЕРА</b> V / Home · Расстояние камеры &nbsp; Перетаскивание мышью · Осмотреться &nbsp; Средняя кнопка мыши / Numpad 1 · Посмотреть назад &nbsp; L · Захват курсора &nbsp; Escape · Пауза</p>
+
+            <p class="mouse-settings">
+              <label>Чувствительность мыши <input type="range" id="mouse-sens" aria-label="Чувствительность мыши"></label>
+              &nbsp;
+              <label><input type="checkbox" id="mouse-invert"> Инвертировать вертикальное движение мыши</label>
+            </p>
           </div>
-          <div class="audio-panel" hidden aria-label="Audio settings">
-            <label for="audio-master">Master volume <output id="value-master"></output></label><input id="audio-master" type="range" min="0" max="100" step="1">
-            <label for="audio-effects">Sound effects <output id="value-effects"></output></label><input id="audio-effects" type="range" min="0" max="100" step="1">
-            <label class="mute"><input id="audio-muted" type="checkbox"> Mute all sound</label>
+
+          <div class="display-panel" hidden aria-label="Настройки графики">
+            <label class="mute"><input id="display-frame-limiter" type="checkbox"> Ограничение кадров (30 кадров в секунду)</label>
+
+            <label class="mute" id="display-resolution-row" hidden>Разрешение
+              <select id="display-resolution" aria-label="Разрешение экрана">
+                <option value="high">Высокое (максимальная чёткость)</option>
+                <option value="standard">Стандартное (меньше нагрузка)</option>
+              </select>
+            </label>
+
+            <label class="mute" id="display-dynamic-resolution-row">
+              <input id="display-dynamic-resolution" type="checkbox">
+              Адаптивное разрешение (снижение качества при высокой нагрузке)
+            </label>
+
+            <label class="mute">
+              <input id="display-subtitles" type="checkbox">
+              Субтитры
+            </label>
+
+            <label class="mute">Радар
+              <select id="display-radar" aria-label="Режим радара">
+                <option value="map">Карта и метки</option>
+                <option value="blips">Только метки</option>
+                <option value="off">Выключен</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="audio-panel" hidden aria-label="Настройки звука">
+            <label for="audio-master">Общая громкость <output id="value-master"></output></label>
+            <input id="audio-master" type="range" min="0" max="100" step="1">
+
+            <label for="audio-effects">Громкость звуковых эффектов <output id="value-effects"></output></label>
+            <input id="audio-effects" type="range" min="0" max="100" step="1">
+
+            <label class="mute">
+              <input id="audio-muted" type="checkbox">
+              Отключить весь звук
+            </label>
+
             <p id="audio-status" role="status"></p>
           </div>
         </div>
       </section></div>
     </div>
-    <noscript><p>Enable JavaScript to play.</p></noscript>
+    <noscript><p>Для запуска игры необходимо включить JavaScript.</p></noscript>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
